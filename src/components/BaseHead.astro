@@ -22,8 +22,6 @@ const {
 	publishedTime,
 	updatedTime,
 } = Astro.props;
-const imageURL = new URL('/og-default.png', Astro.url);
-const imageAlt = `${SITE_TITLE} social preview image`;
 const pageTitle = title === SITE_TITLE ? title : `${title} | ${SITE_TITLE}`;
 const structuredData =
 	type === 'article'
@@ -33,7 +31,6 @@ const structuredData =
 				headline: title,
 				description,
 				url: canonicalURL,
-				...(imageURL ? { image: [imageURL] } : {}),
 				...(publishedTime ? { datePublished: publishedTime.toISOString() } : {}),
 				...(updatedTime || publishedTime
 					? { dateModified: (updatedTime || publishedTime)!.toISOString() }
@@ -93,19 +90,13 @@ const structuredData =
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={pageTitle} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={imageURL} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
-<meta property="og:image:alt" content={imageAlt} />
 {publishedTime && <meta property="article:published_time" content={publishedTime.toISOString()} />}
 {updatedTime && <meta property="article:modified_time" content={updatedTime.toISOString()} />}
 
 <!-- Twitter -->
-<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:card" content="summary" />
 <meta property="twitter:url" content={Astro.url} />
 <meta property="twitter:title" content={pageTitle} />
 <meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={imageURL} />
-<meta name="twitter:image:alt" content={imageAlt} />
 
 <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
