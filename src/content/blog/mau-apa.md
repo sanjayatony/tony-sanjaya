@@ -31,10 +31,6 @@ I still want to become the person I've always wanted to be.
 
 I just hope I haven't run out of time to get there.
 
-I still want to become the person I've always wanted to be.
-
-I just hope I haven't run out of time to get there.
-
 <div style="aspect-ratio:16/9; margin: 1.5rem 0;">
   <iframe
     src="https://www.youtube.com/embed/SG4Sm-XyNLc"
