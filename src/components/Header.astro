@@ -2,6 +2,13 @@
 import { Image } from 'astro:assets';
 import avatar from '../assets/avatar.png';
 import { SITE_AUTHOR, SITE_BIO, SITE_TITLE } from '../consts';
+
+const socialLinks = [
+	{ label: 'GitHub', href: 'https://github.com/sanjayatony' },
+	{ label: 'LinkedIn', href: 'https://www.linkedin.com/in/sanjayatony/' },
+	{ label: 'X', href: 'https://x.com/sanjayatony' },
+	{ label: 'Email', href: 'mailto:tony@sanjaya.info' },
+];
 ---
 
 <header class="site-header">
@@ -10,4 +17,13 @@ import { SITE_AUTHOR, SITE_BIO, SITE_TITLE } from '../consts';
 	</a>
 	<a class="site-header__name" href="/">{SITE_AUTHOR}</a>
 	<p class="site-header__bio">{SITE_BIO}</p>
+	<ul class="site-header__social" aria-label="Social links">
+		{socialLinks.map((link) => (
+			<li>
+				<a href={link.href} target={link.href.startsWith('mailto:') ? undefined : '_blank'} rel={link.href.startsWith('mailto:') ? undefined : 'me noopener noreferrer'}>
+					{link.label}
+				</a>
+			</li>
+		))}
+	</ul>
 </header>

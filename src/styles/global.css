@@ -198,6 +198,29 @@ blockquote {
   text-underline-offset: 2px;
 }
 
+.site-header__social {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.site-header__social a {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.site-header__social a:hover {
+  color: var(--text);
+  border-bottom-color: #cfc8c0;
+}
+
 /* Post list */
 .post-list {
   display: flex;
