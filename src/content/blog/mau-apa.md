@@ -1,6 +1,6 @@
 ---
 title: "Mau Apa Aku dengan Hidupku?"
-description: ""
+description: "Some songs take you back in time. This is one of them. An old song, revisited after all these years. The melody brings back memories, but it's the lyrics that hit differently this time."
 pubDate: "2026-12-19"
 tags: ["life"]
 ---
